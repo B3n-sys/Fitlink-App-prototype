@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fitlink — Clickable Prototype</title>
+<style>
+  :root{
+    --bg:#0b0b0b;
+    --card:#141414;
+    --muted:#9b9b9b;
+    --accent:#deff9a;
+    --white:#ffffff;
+    --rounded:16px;
+    --mobile-w:375px;
+    --mobile-h:812px;
+  }
+  html,body{height:100%;margin:0;background:var(--bg);font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:var(--white); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+  .stage{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;box-sizing:border-box;}
+  .phone{width:var(--mobile-w);height:var(--mobile-h);background:linear-gradient(180deg, #0d0d0d 0%, #0b0b0b 100%);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,0.7);overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03);}
+  header.appbar{height:72px;display:flex;align-items:center;gap:12px;padding:14px 18px;background:transparent;border-bottom:1px solid rgba(255,255,255,0.02);}
+  .logo{width:44px;height:44px;border-radius:9px;background:linear-gradient(135deg,var(--card),#1a1a1a);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--white);font-size:18px;}
+  .app-title{font-size:18px;font-weight:600}
+  .screen{padding:18px;display:none;height:calc(100% - 72px);overflow:auto;box-sizing:border-box;}
+  .screen.active{display:block;}
+  h1{margin:8px 0 6px;font-size:20px}
+  p.lead{color:var(--muted);margin-top:0;margin-bottom:16px;line-height:1.45}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.02)}
+  .btn{display:inline-block;padding:10px 14px;border-radius:12px;background:var(--accent);color:#081208;font-weight:600;text-decoration:none;cursor:pointer;border:none;font-size:15px}
+  .btn.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.06)}
+  .muted{color:var(--muted);font-size:13px}
+  .row{display:flex;gap:8px}
+  .option{flex:1;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+  .small{font-size:13px;padding:8px 10px}
+  .footer-nav{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.3));display:flex;justify-content:space-between;align-items:center}
+  .chip{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px;border:1px solid rgba(255,255,255,0.03)}
+  .group-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .group{padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center;font-size:13px;border:1px solid rgba(255,255,255,0.03)}
+  .input{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--white);margin-bottom:8px;box-sizing:border-box}
+  .big{font-size:18px;padding:14px 16px}
+  .stat{display:flex;justify-content:space-between;align-items:center;margin:8px 0;color:var(--muted);font-size:13px}
+  a.link{color:var(--accent);text-decoration:none}
+  /* simple responsive for larger screens */
+  @media(min-width:900px){
+    .stage{padding:80px;}
+  }
+
+  /* Splash screen hero */
+  .splash-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 6px;text-align:center}
+  .splash-logo{width:96px;height:auto;border-radius:16px;background:linear-gradient(135deg,var(--card),#1a1a1a);padding:8px;box-shadow:0 8px 18px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+  @media(min-width:900px){
+    .splash-logo{width:120px}
+  }
+
+</style>
+</head>
+<body>
+<div class="stage" role="main">
+  <div class="phone" aria-label="Fitlink prototype">
+    <header class="appbar"><div class="logo">F</div><div class="app-title">Fitlink</div></header>
+
+    <!-- Screens -->
+    <main id="screens">
+      <section id="splash" class="screen active" aria-labelledby="splash-h">
+        <div class="card">
+          <div class="splash-hero"><img src="Fitlink logo.png" alt="Fitlink logo" class="splash-logo"><h1 id="splash-h">Sweat. Snap. Connect.</h1></div>
+          <p class="lead">Welcome to Fitlink — snap your workouts, join crews, and track progress.</p>
+          <div class="row">
+            <button class="btn big" onclick="show('welcome')">Get Started</button>
+            <button class="btn ghost big" onclick="show('signin')">Sign in</button>
+          </div>
+        </div>
+        <p class="muted">Tip: This prototype is clickable. Use the buttons to explore the onboarding flow.</p>
+      </section>
+
+      <section id="welcome" class="screen" aria-labelledby="welcome-h">
+        <div class="card">
+          <h1 id="welcome-h">Find your fit. Fast.</h1>
+          <p class="lead">Three quick steps to personalise your experience.</p>
+          <div class="card">
+            <strong>Snap your workout</strong><p class="muted">Share short snapshots & stories.</p>
+          </div>
+          <div class="card">
+            <strong>Join local crews</strong><p class="muted">Find people near you who train like you.</p>
+          </div>
+          <div class="card">
+            <strong>Compete & track PRs</strong><p class="muted">Leaderboards & challenges.</p>
+          </div>
+          <div style="height:8px"></div>
+          <button class="btn" onclick="show('quiz1')">Start</button>
+        </div>
+      </section>
+
+      <section id="signin" class="screen">
+        <div class="card">
+          <h1>Sign in</h1>
+          <input class="input" placeholder="Email or handle" id="signin-email">
+          <input class="input" placeholder="Password" type="password">
+          <div class="row"><button class="btn" onclick="show('home')">Sign in</button><button class="btn ghost" onclick="show('welcome')">Back</button></div>
+        </div>
+      </section>
+
+      <!-- Quiz screens -->
+      <section id="quiz1" class="screen">
+        <div class="card">
+          <h1>What are you here for?</h1>
+          <div class="row" style="margin-top:10px">
+            <div class="option" onclick="setAns('goal','Strength')">Strength</div>
+            <div class="option" onclick="setAns('goal','Aesthetics')">Aesthetics</div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="option" onclick="setAns('goal','Social')">Social</div>
+            <div class="option" onclick="setAns('goal','Learn')">Learn</div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="row"><button class="btn" onclick="show('quiz2')">Next</button><button class="btn ghost" onclick="show('welcome')">Skip</button></div>
+        </div>
+      </section>
+
+      <section id="quiz2" class="screen">
+        <div class="card">
+          <h1>What's your level?</h1>
+          <div class="row" style="margin-top:10px">
+            <div class="option" onclick="setAns('level','New')">New</div>
+            <div class="option" onclick="setAns('level','Intermediate')">Intermediate</div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="option" onclick="setAns('level','Advanced')">Advanced</div>
+            <div class="option" onclick="setAns('level','Pro')">Pro</div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="row"><button class="btn" onclick="show('quiz3')">Next</button><button class="btn ghost" onclick="show('quiz1')">Back</button></div>
+        </div>
+      </section>
+
+      <section id="quiz3" class="screen">
+        <div class="card">
+          <h1>What will you share?</h1>
+          <div class="row" style="margin-top:10px">
+            <div class="option" onclick="setAns('share','Snaps')">Snaps</div>
+            <div class="option" onclick="setAns('share','Videos')">Videos</div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="option" onclick="setAns('share','Private')">Private</div>
+            <div class="option" onclick="setAns('share','Mix')">Mix</div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="row"><button class="btn" onclick="computePersona()">See your match</button><button class="btn ghost" onclick="show('quiz2')">Back</button></div>
+        </div>
+      </section>
+
+      <section id="persona" class="screen">
+        <div class="card">
+          <h1>Your Fitlink persona</h1>
+          <p class="muted" id="persona-desc">Calculating...</p>
+          <div style="height:8px"></div>
+          <div class="group-list" id="suggested-groups">
+            <!-- groups injected -->
+          </div>
+          <div style="height:12px"></div>
+          <div class="row"><button class="btn" onclick="show('profile')">Create Profile</button><button class="btn ghost" onclick="show('home')">Skip</button></div>
+        </div>
+      </section>
+
+      <section id="profile" class="screen">
+        <div class="card">
+          <h1>Create profile</h1>
+          <input class="input" placeholder="Display name">
+          <input class="input" placeholder="Handle">
+          <input class="input" placeholder="Goal tags (comma separated)">
+          <p class="muted">Add an avatar or take a snap later.</p>
+          <div class="row"><button class="btn" onclick="show('snap')">Take first snap</button><button class="btn ghost" onclick="show('home')">Skip</button></div>
+        </div>
+      </section>
+
+      <section id="snap" class="screen">
+        <div class="card">
+          <h1>Snap tutorial</h1>
+          <p class="muted">Quick: capture a workout moment. Add an overlay to show weight/time.</p>
+          <div style="height:14px"></div>
+          <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="width:180px;height:120px;background:linear-gradient(180deg,#0f0f0f,#121212);border-radius:10px;display:flex;align-items:center;justify-content:center">[camera preview]</div>
+            <div style="height:10px"></div>
+            <button class="btn" onclick="show('home')">Post Snap — get a frame</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="home" class="screen">
+        <div class="card">
+          <h1>Home</h1>
+          <p class="muted">Stories · Trending · My groups · Challenges</p>
+          <div class="row" style="margin-top:10px">
+            <div class="card" style="flex:1">
+              <strong>Leaderboards</strong>
+              <div class="stat"><span class="muted">Your rank</span><strong>#12</strong></div>
+              <div class="stat"><span class="muted">Weekly PRs</span><span class="muted">3</span></div>
+            </div>
+            <div class="card" style="flex:1">
+              <strong>Trending</strong>
+              <p class="muted">Snaps from creators near you</p>
+            </div>
+          </div>
+          <div style="height:10px"></div>
+          <div class="row"><button class="btn" onclick="show('composer')">Snap</button><button class="btn ghost" onclick="show('groups')">Groups</button></div>
+        </div>
+      </section>
+
+      <section id="composer" class="screen">
+        <div class="card">
+          <h1>Snap Composer</h1>
+          <p class="muted">Add overlays, tag groups, set visibility.</p>
+          <div style="height:8px"></div>
+          <input class="input" placeholder="Caption (optional)">
+          <div class="row" style="margin-top:8px"><button class="btn" onclick="show('home')">Post</button><button class="btn ghost" onclick="show('home')">Cancel</button></div>
+        </div>
+      </section>
+
+      <section id="groups" class="screen">
+        <div class="card">
+          <h1>My Groups</h1>
+          <div class="group-list">
+            <div class="group">Leg Day Crew<br><span class="muted">#24 members</span></div>
+            <div class="group">PR Hunters<br><span class="muted">#41 members</span></div>
+            <div class="group">Beginners<br><span class="muted">#86 members</span></div>
+            <div class="group">Creators<br><span class="muted">#13 members</span></div>
+          </div>
+          <div style="height:10px"></div>
+          <div class="row"><button class="btn" onclick="show('group-chat')">Open Chat</button><button class="btn ghost" onclick="show('challenges')">Challenges</button></div>
+        </div>
+      </section>
+
+      <section id="group-chat" class="screen">
+        <div class="card">
+          <h1>Leg Day Crew</h1>
+          <div class="card" style="background:rgba(255,255,255,0.02)">
+            <div class="muted">[09:18] Alex: Hit a 140kg squat today — PR!</div>
+            <div style="height:8px"></div>
+            <div class="muted">[09:20] Sam: Sick!! Post a snap</div>
+          </div>
+          <div style="height:8px"></div>
+          <input class="input" placeholder="Message #leg-day">
+          <div style="height:8px"></div>
+          <div class="row"><button class="btn" onclick="show('groups')">Send</button><button class="btn ghost" onclick="show('home')">Back</button></div>
+        </div>
+      </section>
+
+      <section id="challenges" class="screen">
+        <div class="card">
+          <h1>Challenges</h1>
+          <div class="card">
+            <strong>30-day Strength Push</strong>
+            <p class="muted">Join — track lifts & climb the leaderboard.</p>
+            <div class="row"><button class="btn" onclick="show('home')">Join</button><button class="btn ghost" onclick="show('home')">Details</button></div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="row"><button class="btn" onclick="show('creator')">Creator tools</button><button class="btn ghost" onclick="show('settings')">Settings</button></div>
+        </div>
+      </section>
+
+      <section id="creator" class="screen">
+        <div class="card">
+          <h1>Creator Tools</h1>
+          <p class="muted">Advanced editor, analytics, featured placement.</p>
+          <div class="stat"><span class="muted">Views (7d)</span><strong>1.2k</strong></div>
+          <div style="height:8px"></div>
+          <div class="row"><button class="btn" onclick="show('home')">Apply to be featured</button><button class="btn ghost" onclick="show('home')">Back</button></div>
+        </div>
+      </section>
+
+      <section id="settings" class="screen">
+        <div class="card">
+          <h1>Settings</h1>
+          <div class="stat"><span class="muted">Privacy</span><span class="muted">Default: Groups</span></div>
+          <div class="stat"><span class="muted">Notifications</span><span class="muted">Push on</span></div>
+          <div style="height:8px"></div>
+          <div class="row"><button class="btn" onclick="show('home')">Save</button><button class="btn ghost" onclick="show('home')">Cancel</button></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer-nav">
+      <div class="chip">Prototype</div>
+      <div style="display:flex;gap:8px"><button class="btn small" onclick="show('home')">Home</button><button class="btn small ghost" onclick="show('welcome')">Flow</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const state = {goal:null,level:null,share:null,persona:null};
+  function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if(el) el.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  function setAns(k,v){ state[k]=v; console.log(k,v); }
+  function computePersona(){
+    // simple mapping heuristics to demonstrate persona
+    const {goal,level,share} = state;
+    let p = 'Routine Builder';
+    if(goal==='Strength' && (level==='Advanced' || level==='Pro')) p='Competitive Achiever';
+    if(goal==='Social') p='Social Sharer';
+    if(level==='New') p='Newbie Striver';
+    if(share==='Videos') p='Creator';
+    state.persona = p;
+    const desc = {
+      'Competitive Achiever':'Performance-driven. Loves leaderboards & PRs. Engage with challenges.',
+      'Social Sharer':'Shares snaps often, seeks likes & replies. Loves ephemeral stories.',
+      'Newbie Striver':'New to gym life. Wants guidance, encouragement & mentors.',
+      'Creator':'Produces polished snaps & seeks reach. Use creator tools.',
+      'Routine Builder':'Consistent, private, habit-driven. Prefers quiet reminders.'
+    };
+    document.getElementById('persona-desc').textContent = desc[p] || 'Active user';
+    const groups = {
+      'Competitive Achiever':['PR Hunters','Global Leaderboard'],
+      'Social Sharer':['Gym Vibes','Local Crew'],
+      'Newbie Striver':['Beginners','Starter Buddies'],
+      'Creator':['Spotlight Creators','Content Lab'],
+      'Routine Builder':['Daily Routine','Early Risers']
+    };
+    const container = document.getElementById('suggested-groups');
+    container.innerHTML = '';
+    (groups[p]||[]).forEach(g=>{
+      const d = document.createElement('div');
+      d.className='group';
+      d.innerHTML = '<strong>'+g+'</strong><div class="muted">Suggested</div>';
+      container.appendChild(d);
+    });
+    show('persona');
+  }
+</script>
+</body>
+</html>
